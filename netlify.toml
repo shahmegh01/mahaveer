@@ -9,3 +9,4 @@
 
 [build.environment]
   SECRETS_SCAN_ENABLED = "false"
+  FRONTEND_URL = "https://maydx.netlify.app"
