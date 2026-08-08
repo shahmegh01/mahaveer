@@ -138,9 +138,9 @@ const storage = new CloudinaryStorage({
 
 const upload = multer({ storage: storage });
 
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'admin-secret-token-123';
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
 function isAdmin(req) {
   const auth = req.headers.authorization;
