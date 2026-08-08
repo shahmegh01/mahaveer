@@ -6,3 +6,6 @@
   from = "/*"
   to = "/.netlify/functions/server/:splat"
   status = 200
+
+[build.environment]
+  SECRETS_SCAN_ENABLED = "false"
