@@ -12,7 +12,7 @@ app.use(cors({
     'http://localhost:5173',
     'http://localhost:4173',
     'http://localhost:8080',
-    process.env.FRONTEND_URL || ''
+    'https://maydx.netlify.app'
   ],
   credentials: true
 }));
