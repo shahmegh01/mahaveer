@@ -163,12 +163,15 @@ router.post('/queries', async (req, res) => {
   }
 
   try {
+    // Auto-delete queries older than 10 minutes
+    await pool.query("DELETE FROM queries WHERE created_at < NOW() - INTERVAL '10 minutes'");
+
     await pool.query(
       'INSERT INTO queries (name, phone, product_name, message) VALUES ($1, $2, $3, $4)',
       [name, phone, product || null, message]
     );
     const subject = `🔔 New Query — ${product || 'General'} | ${name} | ${phone}`;
-    sendEmail(subject, queryEmailHtml(name, phone, product, message));
+    await sendEmail(subject, queryEmailHtml(name, phone, product, message));
     res.status(201).json({ success: true, message: "Query sent! We'll call you soon." });
   } catch (err) {
     console.error(err);
@@ -183,12 +186,15 @@ router.post('/contact', async (req, res) => {
   }
 
   try {
+    // Auto-delete contact messages older than 10 minutes
+    await pool.query("DELETE FROM contact_messages WHERE created_at < NOW() - INTERVAL '10 minutes'");
+
     await pool.query(
       'INSERT INTO contact_messages (name, email, phone, subject, message) VALUES ($1, $2, $3, $4, $5)',
       [name, email, phone, subject || null, message]
     );
     const subj = `📩 Contact Message — ${subject || 'General'} | ${name}`;
-    sendEmail(subj, contactEmailHtml(name, email, phone, subject, message));
+    await sendEmail(subj, contactEmailHtml(name, email, phone, subject, message));
     res.status(201).json({ success: true, message: "Message sent! We'll reply within 24 hours." });
   } catch (err) {
     console.error(err);
