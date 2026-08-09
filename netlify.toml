@@ -9,4 +9,3 @@
 
 [build.environment]
   SECRETS_SCAN_ENABLED = "false"
-  FRONTEND_URL = "https://precious-pasca-9ea032.netlify.app"
