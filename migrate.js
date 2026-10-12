@@ -57,10 +57,14 @@ async function migrate() {
   } catch (error) {
     await client.query('ROLLBACK');
     console.error('❌ Migration failed:', error);
+    process.exitCode = 1;
   } finally {
     client.release();
     pool.end();
   }
 }
 
-migrate();
+// Only run when called directly (node migrate.js), never when the file is merely loaded
+if (require.main === module) {
+  migrate();
+}

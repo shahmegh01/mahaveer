@@ -28,8 +28,8 @@ app.use((err, req, res, next) => {
 
 const serverless = require('serverless-http');
 
-// Local development server (runs only if not on Netlify)
-if (process.env.NODE_ENV !== 'production' && !process.env.NETLIFY) {
+// Local development server (runs only when started directly: node server.js / npm start)
+if (require.main === module) {
   const port = process.env.PORT || 5000;
   app.listen(port, () => {
     console.log(`\n🚀 Care By Mayur API running → http://localhost:${port}`);
@@ -39,3 +39,4 @@ if (process.env.NODE_ENV !== 'production' && !process.env.NETLIFY) {
 
 // Export for Netlify Functions
 module.exports.handler = serverless(app);
+module.exports.app = app;
