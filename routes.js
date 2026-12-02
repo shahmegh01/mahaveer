@@ -202,7 +202,7 @@ function isValidId(value) {
 // --- Routes ---
 
 router.get('/health', (req, res) => {
-  res.json({ status: 'ok', service: 'Care By Mayur API (Node.js)' });
+  res.json({ status: 'ok', service: 'Care By Mayur API (Node.js)', version: '2026-12-02' });
 });
 
 router.post('/queries', async (req, res) => {
