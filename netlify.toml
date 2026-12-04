@@ -1,11 +1,15 @@
+# The live API now runs on the mayurproducts.in server (since 2026-12-04).
+# This old Netlify copy is switched off so nothing can read or change the old
+# database through it: every request gets 410 Gone. The app code stays in this repo.
 [build]
-  command = "npm install"
-  functions = "."
+  command = "mkdir -p retired && echo '{\"error\":\"This old address is no longer in use. Please visit https://mayurproducts.in\"}' > retired/gone.json"
+  publish = "retired"
 
 [[redirects]]
   from = "/*"
-  to = "/.netlify/functions/server/:splat"
-  status = 200
+  to = "/gone.json"
+  status = 410
+  force = true
 
 [build.environment]
   SECRETS_SCAN_ENABLED = "false"
